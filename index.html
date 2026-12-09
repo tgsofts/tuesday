@@ -43,31 +43,48 @@
     <div class="stats" id="boardStats"></div>
   </nav>
 
-    <main id="appContainer"></main>
+      <main id="appContainer"></main>
 
-    <footer class="app-footer">
+  <footer class="app-footer">
     <div class="footer-row">
       <span>Built by <strong>tgsofts</strong></span>
       <span class="sep">•</span>
       <a href="tel:0525914007">052-591-4007</a>
       <span class="sep">•</span>
       <a href="mailto:tziongvili@gmail.com">tziongvili@gmail.com</a>
+      <span id="userCountText" style="display:none;">
+        <span class="sep">•</span> Used by <strong id="userCount"></strong> people
+      </span>
     </div>
     <div class="footer-row">
       <span>More Free Tools:</span>
-      <a href="https://tgsofts.github.io/qr-generator/" target="_blank" rel="noopener">QR Code Generator</a>
+      <a href="https://github.io" target="_blank" rel="noopener">QR Code Generator</a>
       <span class="sep">•</span>
-      <a href="https://tgsofts.github.io/screenshot-blur/" target="_blank" rel="noopener">Crop &amp; Blur Image</a>
+      <a href="https://github.io" target="_blank" rel="noopener">Crop &amp; Blur Image</a>
     </div>
   </footer>
 
-
   <!-- Modular JS files loaded in dependency order -->
-  <script src="data.js"></script>
-
   <script src="data.js"></script>
   <script src="storage.js"></script>
   <script src="views.js"></script>
   <script src="app.js"></script>
+
+  <!-- Unique Visitor Counter -->
+  <script>
+    const isNew = !localStorage.getItem("tuesday_counted");
+    const action = isNew ? "hit" : "get";
+    fetch(`https://jasoncameron.dev{action}/tgsofts.github.io/tuesday`)
+      .then(r => r.json())
+      .then(data => {
+        if (isNew) localStorage.setItem("tuesday_counted", "1");
+        if (data.value) {
+          document.getElementById("userCount").textContent = data.value.toLocaleString();
+          document.getElementById("userCountText").style.display = "inline";
+        }
+      })
+      .catch(() => {});
+  </script>
 </body>
 </html>
+
