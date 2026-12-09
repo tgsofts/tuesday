@@ -154,3 +154,37 @@ td:last-child, th:last-child { border-right: none; width: 44px; }
 .kanban-card-title { font-weight: 600; font-size: 14px; margin-bottom: 8px; }
 .kanban-meta { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); }
 .badge { padding: 2px 8px; border-radius: 4px; color: #fff; font-size: 11px; font-weight: 600; }
+/* Subtle Footer */
+.app-footer {
+  max-width: 1280px;
+  margin: 16px auto 32px;
+  padding: 16px 24px 0;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.app-footer strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.app-footer a {
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+.app-footer a:hover {
+  color: var(--primary);
+  text-decoration: underline;
+}
+
+.app-footer .sep {
+  opacity: 0.5;
+}
