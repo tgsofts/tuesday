@@ -71,20 +71,25 @@
   <script src="app.js"></script>
 
   <!-- Unique Visitor Counter -->
+    <!-- Unique Visitor Counter -->
   <script>
     const isNew = !localStorage.getItem("tuesday_counted");
     const action = isNew ? "hit" : "get";
-    fetch(`https://jasoncameron.dev{action}/tgsofts.github.io/tuesday`)
+    const apiUrl = "https://" + "abacus.jasoncameron.dev/" + action + "/tgsofts.github.io/tuesday";
+
+    fetch(apiUrl)
       .then(r => r.json())
       .then(data => {
         if (isNew) localStorage.setItem("tuesday_counted", "1");
         if (data.value) {
-          document.getElementById("userCount").textContent = data.value.toLocaleString();
+          const label = data.value === 1 ? "person" : "people";
+          document.getElementById("userCount").textContent = data.value.toLocaleString() + " " + label;
           document.getElementById("userCountText").style.display = "inline";
         }
       })
       .catch(() => {});
   </script>
+
 </body>
 </html>
 
