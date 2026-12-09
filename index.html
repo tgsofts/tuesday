@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>tuesday — Work OS</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo-dots">
+        <i style="background:#ff3d57"></i>
+        <i style="background:#ffcb00"></i>
+        <i style="background:#00ca72"></i>
+      </span>
+      <h1>tuesday</h1>
+    </div>
+
+    <div class="controls">
+      <input type="text" id="searchInput" placeholder="Search tasks or owners..." />
+      <select id="statusFilter">
+        <option value="ALL">All Statuses</option>
+        <option value="Working on it">Working on it</option>
+        <option value="Done">Done</option>
+        <option value="Stuck">Stuck</option>
+        <option value="Not Started">Not Started</option>
+      </select>
+      <button class="btn" id="addGroupBtn">+ New Group</button>
+      <button class="btn btn-secondary" id="exportBtn" title="Download JSON backup">Export</button>
+      <label class="btn btn-secondary" title="Load JSON backup">
+        Import <input type="file" id="importInput" accept=".json" hidden />
+      </label>
+      <button class="btn btn-danger" id="resetBtn" title="Reset to sample data">Reset</button>
+    </div>
+  </header>
+
+  <nav class="subbar">
+    <div class="view-tabs">
+      <button class="tab active" data-view="table">Main Table</button>
+      <button class="tab" data-view="kanban">Kanban</button>
+    </div>
+    <div class="stats" id="boardStats"></div>
+  </nav>
+
+  <main id="appContainer"></main>
+
+  <!-- Modular JS files loaded in dependency order -->
+  <script src="data.js"></script>
+  <script src="storage.js"></script>
+  <script src="views.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
